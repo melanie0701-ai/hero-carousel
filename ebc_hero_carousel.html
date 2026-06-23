@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBC — 首屏轮播设计稿 V1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ——— Brand palette (pulled from EBC guideline) ——— */
+    --burgundy:#5D2333;        /* primary brand */
+    --burgundy-deep:#3a141f;
+    --cta:#A52933;             /* action red */
+    --cta-hover:#c13441;
+    --limestone:#E6DDCF;       /* primary light */
+    --paper:#F9F6F2;
+    --bronze:#9F734C;          /* metallic accent */
+    --ink:#171012;             /* wine-black base */
+    --ink-2:#221a1c;
+
+    --limestone-dim:rgba(230,221,207,.66);
+    --hairline:rgba(230,221,207,.22);
+
+    --serif:"Playfair Display",Georgia,serif;       /* stand-in for Financier */
+    --sans-cn:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; /* 思源黑体 */
+    --sans-en:"Manrope","Noto Sans SC",sans-serif;  /* stand-in for Gilroy */
+
+    --slide-dur:7000ms;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--ink);
+    color:var(--limestone);
+    font-family:var(--sans-cn);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  .stage{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden}
+
+  /* ——————— Background per slide ——————— */
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1100ms ease}
+  .slide.is-active{opacity:1;visibility:visible}
+
+  .slide__bg{position:absolute;inset:0}
+  /* All slides live in the wine-black + burgundy family; mood varies, system stays unified */
+  .bg-1{background:
+     radial-gradient(58% 58% at 71% 44%, rgba(159,115,76,.12), transparent 60%),
+     radial-gradient(95% 85% at 90% 82%, rgba(93,35,51,.48), transparent 62%),
+     linear-gradient(160deg,#0e090b 0%, #1a1013 58%, #0f0a0c 100%);}
+  .bg-2{background:
+     radial-gradient(56% 56% at 71% 46%, rgba(230,221,207,.06), transparent 60%),
+     radial-gradient(95% 85% at 90% 80%, rgba(93,35,51,.42), transparent 62%),
+     linear-gradient(155deg,#100b0c 0%, #1d1416 56%, #110c0d 100%);}
+  .bg-3{background:
+     radial-gradient(120% 90% at 72% 45%, rgba(165,41,51,.55), transparent 58%),
+     radial-gradient(80% 70% at 85% 80%, rgba(93,35,51,.7), transparent 60%),
+     linear-gradient(160deg,#150a0e 0%, #2a0f18 55%, #160a0e 100%);}
+  .bg-4{background:
+     radial-gradient(120% 85% at 74% 70%, rgba(159,115,76,.42), transparent 56%),
+     radial-gradient(80% 70% at 80% 30%, rgba(93,35,51,.34), transparent 60%),
+     linear-gradient(160deg,#140f0c 0%, #241914 58%, #140f0c 100%);}
+
+  /* —— Slide 1 right-side art: Greenwich meridian globe (London → world) —— */
+  .s1-art{position:absolute;top:50%;right:-7%;transform:translateY(-50%);
+     width:min(700px,60vw);aspect-ratio:1;z-index:5;pointer-events:none}
+  .s2-art{position:absolute;top:50%;right:0;transform:translateY(-50%);
+     width:min(680px,52vw);aspect-ratio:1;z-index:5;pointer-events:none}
+  .s1-art svg,.s2-art svg{width:100%;height:100%;overflow:visible;display:block}
+  .s1-art .spin,.s2-art .spin{transform-origin:300px 300px;animation:s1spin 220s linear infinite}
+  .s1-art .ripple{transform-origin:300px 140px;animation:s1ripple 11s ease-out infinite}
+  @keyframes s1spin{to{transform:rotate(360deg)}}
+  @keyframes s1ripple{0%{transform:scale(.5);opacity:.26}70%{opacity:0}100%{transform:scale(2);opacity:0}}
+  @media(max-width:880px){.s1-art{top:27%;right:-22%;width:min(560px,92vw);opacity:.5}
+     .s2-art{top:24%;right:-4%;width:min(480px,86vw);opacity:.6}}
+  @media(prefers-reduced-motion:reduce){.s1-art .spin,.s1-art .ripple,.s2-art .spin{animation:none}}
+
+  /* film grain + left scrim for legibility (consistent across all slides) */
+  .slide__bg::after{content:"";position:absolute;inset:0;
+     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+     mix-blend-mode:overlay;opacity:.5;pointer-events:none}
+  .slide__scrim{position:absolute;inset:0;
+     background:linear-gradient(90deg, rgba(15,10,12,.92) 0%, rgba(15,10,12,.78) 32%, rgba(15,10,12,.25) 64%, rgba(15,10,12,.05) 100%);}
+  .slide__scrim.bottom{background:
+     linear-gradient(90deg, rgba(15,10,12,.92) 0%, rgba(15,10,12,.72) 34%, rgba(15,10,12,.12) 70%, transparent 100%),
+     linear-gradient(0deg, rgba(15,10,12,.85) 0%, transparent 30%);}
+
+  /* ——————— Top nav ——————— */
+  .nav{position:absolute;top:0;left:0;right:0;z-index:40;
+     display:flex;align-items:center;justify-content:space-between;
+     padding:26px clamp(20px,4.5vw,64px);}
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand__mark{display:flex;align-items:baseline;gap:9px;font-family:var(--serif);
+     letter-spacing:.04em;font-size:20px;color:var(--limestone)}
+  .brand__mark b{font-weight:700}
+  .brand__mark span{font-family:var(--sans-en);font-weight:600;font-size:9px;letter-spacing:.34em;
+     color:var(--limestone-dim);transform:translateY(-3px)}
+  .brand__sep{width:1px;height:22px;background:var(--hairline)}
+  .brand__co{font-family:var(--sans-en);font-size:10px;letter-spacing:.18em;color:var(--limestone-dim);text-transform:uppercase}
+  .nav__menu{display:flex;gap:34px;font-size:14px;color:var(--limestone-dim);font-weight:400}
+  .nav__menu a{color:inherit;text-decoration:none;transition:color .25s}
+  .nav__menu a:hover{color:var(--limestone)}
+  .nav__right{display:flex;align-items:center;gap:20px}
+  .lang{font-family:var(--sans-en);font-size:12px;letter-spacing:.06em;color:var(--limestone-dim);display:flex;align-items:center;gap:6px}
+  .btn{font-family:var(--sans-cn);font-size:14px;font-weight:500;border:none;cursor:pointer;
+     border-radius:2px;padding:11px 22px;transition:background .25s,color .25s,border-color .25s,transform .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn--nav{background:var(--cta);color:#fff}
+  .btn--nav:hover{background:var(--cta-hover)}
+
+  /* ——————— Slide content ——————— */
+  .slide__content{position:absolute;z-index:30;left:clamp(20px,4.5vw,64px);
+     top:50%;transform:translateY(-46%);max-width:min(640px,52vw);}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:26px;
+     font-family:var(--sans-en);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--bronze)}
+  .eyebrow.cn{font-family:var(--sans-cn);letter-spacing:.5em}
+  h1{font-family:var(--sans-cn);font-weight:500;line-height:1.18;letter-spacing:.01em;
+     font-size:clamp(2rem,4.6vw,3.9rem);color:var(--paper);text-wrap:balance}
+  .subhead{margin-top:24px;max-width:30em;font-size:clamp(.95rem,1.35vw,1.18rem);
+     line-height:1.7;color:var(--limestone-dim);font-weight:300}
+  .subhead em{font-style:normal;color:var(--limestone)}
+  .num{font-family:var(--serif);font-weight:500;font-feature-settings:"tnum";font-style:italic;color:var(--paper)}
+
+  .cta-row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+  .undercta{margin-top:22px;font-family:var(--sans-cn);font-size:12.5px;letter-spacing:.16em;color:var(--limestone-dim)}
+  .assure{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;opacity:.72}
+  .assure__label{font-family:var(--sans-cn);font-size:11px;letter-spacing:.28em;color:var(--bronze);white-space:nowrap}
+  .assure__logos{display:flex;align-items:center;gap:15px;font-family:var(--sans-en);font-size:12.5px;
+     letter-spacing:.05em;font-weight:600;color:var(--limestone)}
+  .assure__logos i{width:1px;height:11px;background:var(--hairline);display:inline-block}
+  .slide.is-active .assure{animation:rise .9s .68s both}
+  .btn--primary{background:var(--cta);color:#fff;padding:15px 34px;font-size:15px;letter-spacing:.02em}
+  .btn--primary:hover{background:var(--cta-hover)}
+  .btn--ghost{background:transparent;color:var(--paper);border:1px solid var(--hairline);padding:14px 30px;font-size:15px}
+  .btn--ghost:hover{border-color:var(--limestone);background:rgba(230,221,207,.06)}
+
+  /* fade-up of text on activation */
+  .slide.is-active .eyebrow{animation:rise .9s .15s both}
+  .slide.is-active h1{animation:rise .9s .28s both}
+  .slide.is-active .subhead{animation:rise .9s .42s both}
+  .slide.is-active .cta-row{animation:rise .9s .56s both}
+  .slide.is-active .undercta{animation:rise .9s .68s both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  /* ——————— HUD: counter, progress (the "time" signature), controls ——————— */
+  .hud{position:absolute;z-index:35;left:clamp(20px,4.5vw,64px);bottom:104px;
+     display:flex;align-items:center;gap:22px}
+  .counter{font-family:var(--serif);font-size:15px;color:var(--limestone-dim);letter-spacing:.1em}
+  .counter b{color:var(--paper);font-size:22px}
+  .progress{position:relative;width:200px;height:1px;background:var(--hairline)}
+  .progress__fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--bronze)}
+  .progress__fill.run{transition:width var(--slide-dur) linear;width:100%}
+
+  .controls{position:absolute;z-index:35;right:clamp(20px,4.5vw,64px);bottom:104px;
+     display:flex;align-items:center;gap:10px}
+  .dot{width:34px;height:2px;background:var(--hairline);border:none;cursor:pointer;padding:0;transition:background .3s}
+  .dot.is-active{background:var(--burgundy)}
+  .arrow{width:42px;height:42px;border:1px solid var(--hairline);background:transparent;border-radius:50%;
+     color:var(--limestone);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:.25s;margin-left:6px}
+  .arrow:hover{border-color:var(--limestone);background:rgba(230,221,207,.06)}
+
+  /* ——————— Awards ticker ——————— */
+  .ticker{position:absolute;z-index:35;bottom:0;left:0;right:0;height:62px;
+     border-top:1px solid var(--hairline);background:rgba(15,10,12,.55);backdrop-filter:blur(6px);
+     display:flex;align-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .ticker__track{display:flex;align-items:center;gap:54px;padding-left:54px;white-space:nowrap;animation:slide-tk 36s linear infinite}
+  .stage:hover .ticker__track{animation-play-state:paused}
+  .award{display:flex;align-items:baseline;gap:10px;font-size:13px}
+  .award .yr{font-family:var(--serif);font-style:italic;color:var(--bronze);font-size:13px}
+  .award .nm{color:var(--paper);font-weight:500}
+  .award .iss{color:var(--limestone-dim);font-size:11px;letter-spacing:.04em}
+  .award .sep{width:5px;height:5px;border-radius:50%;background:var(--burgundy)}
+  @keyframes slide-tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ——————— Responsive ——————— */
+  @media(max-width:880px){
+    .nav__menu{display:none}
+    .brand__sep,.brand__co{display:none}
+    .slide__content{max-width:88vw;top:auto;bottom:200px;transform:none}
+    .slide.is-active h1{animation:rise .8s .2s both}
+    .progress{width:120px}
+    .hud{bottom:148px}
+    .controls{bottom:148px}
+    .slide__scrim{background:linear-gradient(0deg, rgba(15,10,12,.95) 8%, rgba(15,10,12,.55) 50%, rgba(15,10,12,.4) 100%)}
+  }
+  @media(max-width:520px){
+    .arrow{display:none}
+    .ticker .iss{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .slide,.progress__fill,*{transition:none!important;animation:none!important}
+  }
+  :focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand__mark"><b>EBC</b><span>FINANCIAL&nbsp;GROUP</span></div>
+      <div class="brand__sep"></div>
+      <div class="brand__co">× FC 巴塞罗那 · 官方合作伙伴</div>
+    </div>
+    <div class="nav__menu">
+      <a href="#">交易</a><a href="#">交易学院</a><a href="#">公司</a><a href="#">最新活动</a><a href="#">跟单社区</a>
+    </div>
+    <div class="nav__right">
+      <span class="lang">简体中文 ▾</span>
+      <button class="btn btn--nav">立即开户</button>
+    </div>
+  </nav>
+
+  <!-- SLIDES -->
+  <div class="slides" id="slides">
+
+    <!-- 1 · 品牌核心定位 -->
+    <section class="slide is-active" data-i="0">
+      <div class="slide__bg bg-1"></div>
+      <div class="s1-art">
+        <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="globe"><circle cx="300" cy="300" r="206"/></clipPath>
+            <linearGradient id="metal" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%"  stop-color="#6f4a2c"/>
+              <stop offset="42%" stop-color="#c79a5e"/>
+              <stop offset="68%" stop-color="#E6DDCF"/>
+              <stop offset="100%" stop-color="#9F734C"/>
+            </linearGradient>
+            <radialGradient id="vol" cx="40%" cy="36%" r="72%">
+              <stop offset="0%"  stop-color="#E6DDCF" stop-opacity=".07"/>
+              <stop offset="52%" stop-color="#E6DDCF" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity=".28"/>
+            </radialGradient>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"  stop-color="#9F734C" stop-opacity=".12"/>
+              <stop offset="70%" stop-color="#9F734C" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="lonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E6DDCF" stop-opacity=".8"/>
+              <stop offset="100%" stop-color="#E6DDCF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- depth halo -->
+          <circle cx="300" cy="300" r="300" fill="url(#halo)"/>
+
+          <!-- graduated chronometer dial -->
+          <circle cx="300" cy="300" r="276" fill="none" stroke="url(#metal)" stroke-opacity=".22" stroke-width=".75"/>
+          <circle cx="300" cy="300" r="234" fill="none" stroke="url(#metal)" stroke-opacity=".26" stroke-width=".75"/>
+          <!-- minor graduations (slowly turning) -->
+          <g class="spin">
+            <circle cx="300" cy="300" r="255" fill="none" stroke="#9F734C" stroke-opacity=".30" stroke-width="6" stroke-dasharray="1 25.4"/>
+          </g>
+          <!-- major graduations, static -->
+          <circle cx="300" cy="300" r="252" fill="none" stroke="url(#metal)" stroke-opacity=".5" stroke-width="13" stroke-dasharray="1.4 130.9"/>
+          <!-- hour marks as fine Roman numerals (Greenwich = time) -->
+          <g font-family="'Playfair Display',Georgia,serif" fill="#9F734C" fill-opacity=".55" text-anchor="middle" font-size="15" letter-spacing="1">
+            <text x="300" y="34">XII</text>
+            <text x="576" y="306">III</text>
+            <text x="300" y="582">VI</text>
+            <text x="26"  y="306">IX</text>
+          </g>
+
+          <!-- sphere volume -->
+          <circle cx="300" cy="300" r="206" fill="url(#vol)"/>
+
+          <!-- graticule: meridians + parallels (hairline) -->
+          <g fill="none" stroke="url(#metal)" stroke-width=".75">
+            <g clip-path="url(#globe)" stroke-opacity=".15">
+              <line x1="94" y1="194" x2="506" y2="194"/>
+              <line x1="94" y1="247" x2="506" y2="247"/>
+              <line x1="94" y1="353" x2="506" y2="353"/>
+              <line x1="94" y1="406" x2="506" y2="406"/>
+              <line x1="94" y1="140" x2="506" y2="140"/>
+              <line x1="94" y1="460" x2="506" y2="460"/>
+            </g>
+            <ellipse cx="300" cy="300" rx="178" ry="206" stroke-opacity=".13"/>
+            <ellipse cx="300" cy="300" rx="118" ry="206" stroke-opacity=".15"/>
+            <ellipse cx="300" cy="300" rx="56"  ry="206" stroke-opacity=".17"/>
+            <circle  cx="300" cy="300" r="206" stroke-opacity=".5"/>
+          </g>
+          <!-- equator, brighter -->
+          <line x1="94" y1="300" x2="506" y2="300" clip-path="url(#globe)" stroke="url(#metal)" stroke-opacity=".4" stroke-width=".9"/>
+
+          <!-- Prime Meridian — origin axis (始于伦敦), with armillary finials -->
+          <line x1="300" y1="70" x2="300" y2="530" stroke="#E6DDCF" stroke-opacity=".5" stroke-width=".9"/>
+          <circle cx="300" cy="70"  r="4.5" fill="none" stroke="#9F734C" stroke-opacity=".6" stroke-width=".9"/>
+          <circle cx="300" cy="530" r="4.5" fill="none" stroke="#9F734C" stroke-opacity=".6" stroke-width=".9"/>
+
+          <!-- London — a cartographic reticle, not a skyline -->
+          <circle class="ripple" cx="300" cy="140" r="22" fill="none" stroke="#E6DDCF" stroke-opacity=".5" stroke-width=".75"/>
+          <circle cx="300" cy="140" r="20" fill="url(#lonGlow)"/>
+          <circle cx="300" cy="140" r="10" fill="none" stroke="#E6DDCF" stroke-opacity=".55" stroke-width=".75"/>
+          <line x1="284" y1="140" x2="316" y2="140" stroke="#E6DDCF" stroke-opacity=".5" stroke-width=".75"/>
+          <line x1="300" y1="124" x2="300" y2="156" stroke="#E6DDCF" stroke-opacity=".5" stroke-width=".75"/>
+          <circle cx="300" cy="140" r="2.6" fill="#E6DDCF"/>
+
+          <!-- refined labels -->
+          <g font-family="Manrope, sans-serif">
+            <circle cx="318" cy="140" r="1.6" fill="#9F734C"/>
+            <line x1="318" y1="140" x2="374" y2="140" stroke="#9F734C" stroke-opacity=".4" stroke-width=".75"/>
+            <text x="382" y="136" font-size="11.5" letter-spacing="3" fill="#E6DDCF" fill-opacity=".82">LONDON</text>
+            <text x="382" y="151" font-size="8.5" letter-spacing="1.5" fill="#9F734C" fill-opacity=".7">51°30′N · 0°00′</text>
+            <text x="300" y="566" font-size="8.5" text-anchor="middle" letter-spacing="4" fill="#9F734C" fill-opacity=".5">GREENWICH&#160;·&#160;PRIME&#160;MERIDIAN</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__scrim"></div>
+      <div class="slide__content">
+        <div class="eyebrow">STABILITY · TRUST · INTEGRITY</div>
+        <h1>认真交易的人<br>值得被认真对待</h1>
+        <p class="subhead">全球超 <span class="num">500</span> 万交易者的共同选择<br>用时间积淀信赖 以责任赋能世界</p>
+        <div class="cta-row">
+          <button class="btn btn--primary">免费开户</button>
+          <button class="btn btn--ghost">了解 EBC</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · 监管安全 -->
+    <section class="slide" data-i="1">
+      <div class="slide__bg bg-2"></div>
+      <div class="s2-art">
+        <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="metal2" x1="0" y1="0" x2="0.85" y2="1">
+              <stop offset="0%"  stop-color="#6f4a2c"/>
+              <stop offset="42%" stop-color="#c79a5e"/>
+              <stop offset="68%" stop-color="#E6DDCF"/>
+              <stop offset="100%" stop-color="#9F734C"/>
+            </linearGradient>
+            <radialGradient id="halo2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#9F734C" stop-opacity=".12"/>
+              <stop offset="70%" stop-color="#9F734C" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="coreGlow" cx="42%" cy="40%" r="62%">
+              <stop offset="0%" stop-color="#FF6B6E" stop-opacity=".38"/>
+              <stop offset="70%" stop-color="#FF6B6E" stop-opacity="0"/>
+            </radialGradient>
+            <path id="ls2" d="M0,-9 Q1.4,-1.4 9,0 Q1.4,1.4 0,9 Q-1.4,1.4 -9,0 Q-1.4,-1.4 0,-9 Z"/>
+          </defs>
+
+          <circle cx="390" cy="330" r="340" fill="url(#halo2)"/>
+
+          <!-- offset nested layers (shared centre lower-right, opening up-left) -->
+          <circle cx="460" cy="500" r="410" fill="rgba(230,221,207,.06)" stroke="url(#metal2)" stroke-opacity=".4"  stroke-width="1"/>
+          <circle cx="460" cy="500" r="285" fill="rgba(93,35,51,.72)"    stroke="url(#metal2)" stroke-opacity=".45" stroke-width="1"/>
+          <circle cx="460" cy="500" r="160" fill="rgba(165,41,51,.92)"   stroke="url(#metal2)" stroke-opacity=".55" stroke-width="1"/>
+          <circle cx="460" cy="500" r="160" fill="url(#coreGlow)"/>
+
+          <!-- middle tier figure -->
+          <g font-family="'Playfair Display',Georgia,serif" text-anchor="middle" fill="#E6DDCF">
+            <text x="392" y="272" font-size="31" fill-opacity=".94">AAA</text>
+          </g>
+          <text x="392" y="293" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8.2" letter-spacing=".5" fill="#E6DDCF" fill-opacity=".8">Client Funds Segregated at Barclays</text>
+
+          <!-- outer tier: parallel protections -->
+          <g fill="#E6DDCF">
+            <text x="270" y="150"><tspan font-family="'Playfair Display',Georgia,serif" font-size="15" fill-opacity=".95">£85,000</tspan><tspan font-family="Manrope, sans-serif" font-size="11" dx="9" fill-opacity=".8">FSCS</tspan></text>
+            <text x="270" y="176"><tspan font-family="'Playfair Display',Georgia,serif" font-size="15" fill-opacity=".95">€20,000</tspan><tspan font-family="Manrope, sans-serif" font-size="11" dx="9" fill-opacity=".8">The Financial Commission</tspan></text>
+            <text x="270" y="202" font-family="Manrope, sans-serif" font-size="12" fill-opacity=".82">Lloyd’s</text>
+            <text x="270" y="226" font-family="Manrope, sans-serif" font-size="12" fill-opacity=".82">Aon</text>
+          </g>
+
+          <!-- core: four-jurisdiction licences with reg. numbers -->
+          <g font-family="Manrope, sans-serif" text-anchor="start" font-size="11" letter-spacing=".3" fill="#F9F6F2">
+            <text x="360" y="392">FCA <tspan fill-opacity=".72" font-size="9">927552</tspan></text>
+            <text x="360" y="410">CIMA <tspan fill-opacity=".72" font-size="9">2038223</tspan></text>
+            <text x="360" y="428">ASIC <tspan fill-opacity=".72" font-size="9">500991</tspan></text>
+            <text x="360" y="446">FSCA <tspan fill-opacity=".72" font-size="9">51541</tspan></text>
+          </g>
+
+          <!-- left annotations: star + leader + tier name -->
+          <g stroke="url(#metal2)" stroke-opacity=".4" stroke-width=".8">
+            <line x1="110" y1="155" x2="239" y2="155"/>
+            <line x1="110" y1="265" x2="299" y2="265"/>
+            <line x1="110" y1="410" x2="328" y2="410"/>
+          </g>
+          <g fill="#9F734C"><use href="#ls2" transform="translate(26 155)"/><use href="#ls2" transform="translate(26 265)"/><use href="#ls2" transform="translate(26 410)"/></g>
+          <g font-family="Manrope, sans-serif" font-size="13" letter-spacing="2" fill="#E6DDCF" fill-opacity=".9">
+            <text x="44" y="160">赔付保障</text>
+            <text x="44" y="270">资金托管</text>
+            <text x="44" y="415">合规监管</text>
+          </g>
+        </svg>
+      </div>
+      <div class="slide__scrim"></div>
+      <div class="slide__content">
+        <div class="eyebrow">REGULATION · FUND PROTECTION</div>
+        <h1>资金安全<br>始于第一笔入金</h1>
+        <p class="subhead">受 <em>FCA · CIMA · ASIC · FSCA</em> 四地监管<br>客户资金独立托管于巴克莱银行</p>
+        <div class="cta-row">
+          <button class="btn btn--primary">免费开户</button>
+          <button class="btn btn--ghost">查证牌照</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · 巴萨合作 -->
+    <section class="slide" data-i="2">
+      <div class="slide__bg bg-3"></div>
+      <div class="slide__scrim"></div>
+      <div class="slide__content">
+        <div class="eyebrow">EBC × FC Barcelona</div>
+        <h1>将冠军精神<br>融入每一笔交易</h1>
+        <p class="subhead"><span class="num">87.6%</span> 订单成交于更优价格<br>透明 安全 卓越的机构级别交易环境</p>
+        <div class="cta-row">
+          <button class="btn btn--primary">免费开户</button>
+          <button class="btn btn--ghost">了解合作</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · 公益 / 联合国 -->
+    <section class="slide" data-i="3">
+      <div class="slide__bg bg-4"></div>
+      <div class="slide__scrim"></div>
+      <div class="slide__content">
+        <div class="eyebrow">EBC × UN Foundation · UTBM</div>
+        <h1>我们在意的<br>不止是行情</h1>
+        <p class="subhead">EBC 携手联合国基金会，共同抗击疟疾<br>已帮助超 <span class="num">15</span> 万人免受其害</p>
+        <div class="cta-row">
+          <button class="btn btn--primary">免费开户</button>
+          <button class="btn btn--ghost">了解行动</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="counter"><b id="cur">01</b> / 04</div>
+    <div class="progress"><div class="progress__fill" id="bar"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="dot is-active" data-go="0" aria-label="第 1 屏"></button>
+    <button class="dot" data-go="1" aria-label="第 2 屏"></button>
+    <button class="dot" data-go="2" aria-label="第 3 屏"></button>
+    <button class="dot" data-go="3" aria-label="第 4 屏"></button>
+    <button class="arrow" id="prev" aria-label="上一屏">‹</button>
+    <button class="arrow" id="next" aria-label="下一屏">›</button>
+  </div>
+
+  <!-- AWARDS TICKER (精选 5 项，上线前请合规核对) -->
+  <div class="ticker">
+    <div class="ticker__track" id="tk">
+      <!-- track is duplicated by JS for seamless loop -->
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var dots=[].slice.call(document.querySelectorAll('.dot'));
+  var bar=document.getElementById('bar');
+  var cur=document.getElementById('cur');
+  var stage=document.getElementById('stage');
+  var i=0, timer=null;
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function runBar(){
+    bar.classList.remove('run'); bar.style.width='0';
+    void bar.offsetWidth;             // reflow
+    if(!reduce) bar.classList.add('run');
+  }
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('is-active',k===i)});
+    dots.forEach(function(d,k){d.classList.toggle('is-active',k===i)});
+    cur.textContent=('0'+(i+1)).slice(-2);
+    runBar();
+  }
+  function next(){show(i+1)}
+  function prev(){show(i-1)}
+  function play(){ if(reduce) return; stop(); timer=setInterval(next,7000); runBar(); }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+
+  dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.go);play();})});
+  document.getElementById('next').addEventListener('click',function(){next();play();});
+  document.getElementById('prev').addEventListener('click',function(){prev();play();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){next();play();}
+    if(e.key==='ArrowLeft'){prev();play();}
+  });
+  stage.addEventListener('mouseenter',stop);
+  stage.addEventListener('mouseleave',play);
+
+  // awards ticker
+  var awards=[
+    {yr:'2024',nm:'Most Trusted FX Broker',iss:'World Finance'},
+    {yr:'2024',nm:'Best ECN Broker',iss:'Global Forex Awards'},
+    {yr:'2023',nm:'Most Transparent Broker',iss:'Brokersview'},
+    {yr:'2023',nm:'Best CFD Broker',iss:'World Finance'},
+    {yr:'2023',nm:'Best Trading Experience',iss:'Brokersview'}
+  ];
+  function buildTrack(){
+    var html=awards.map(function(a){
+      return '<div class="award"><span class="yr">'+a.yr+'</span><span class="nm">'+a.nm+'</span>'+
+             '<span class="iss">'+a.iss+'</span><span class="sep"></span></div>';
+    }).join('');
+    document.getElementById('tk').innerHTML=html+html; // duplicate for seamless loop
+  }
+  buildTrack();
+
+  show(0); play();
+})();
+</script>
+</body>
+</html>
