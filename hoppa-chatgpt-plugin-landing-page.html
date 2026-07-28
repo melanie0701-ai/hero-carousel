@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hoppa in ChatGPT | Book transfers and rides without leaving the chat</title>
+<meta name="description" content="hoppa is now in ChatGPT. Pre-book your airport transfer, or get a ride right now, all in the same conversation. Add hoppa in ChatGPT today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is hoppa in ChatGPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "hoppa is available as an app inside ChatGPT. Ask it for an airport transfer or holiday transfer and it checks routes, shows a price, and hands you to a secure hoppa.com checkout to finish booking." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I book a ride right now with hoppa in ChatGPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. As well as pre-booked airport and holiday transfers, hoppa's ChatGPT app covers on-demand ride-hailing in 20,000+ cities. Tell it where you are and where you're headed." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add hoppa in ChatGPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Find hoppa in ChatGPT's Plugin directory, or use the Add hoppa in ChatGPT button on this page to go straight there. Once it's added, call @hoppa in any conversation." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which routes does hoppa in ChatGPT cover?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The same network as hoppa.com: 182+ countries and 2,600+ airports and resorts, through 70,000+ vetted local partners." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay inside ChatGPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. hoppa gives you a route and a price in chat, then takes you to hoppa's normal secure checkout to enter your details and pay." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is hoppa in ChatGPT available where I am?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. hoppa's coverage in ChatGPT matches hoppa.com and is available worldwide." }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --dark-green: #0E4314;
+    --green: #539A5B;
+    --light-green: #EAF5E6;
+    --orange: #FE7528;
+    --white: #FFFFFF;
+    --ink: #14261A;
+    --muted: #52655A;
+    --border: #DCEAD8;
+    --r-md: 12px;
+    --r-sm: 8px;
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: 'DM Sans', sans-serif; color: var(--dark-green); margin: 0; line-height: 1.2; font-weight: 800; }
+  p { margin: 0; }
+  .mono { font-family: 'DM Mono', monospace; }
+
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  @media (max-width: 720px) { section { padding: 44px 0; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--green); color: var(--white); }
+  .btn-secondary { background: var(--dark-green); color: var(--white); }
+  .btn-ghost { background: var(--white); color: var(--dark-green); border: 1.5px solid var(--border); }
+
+  /* ---------- HEADER, matches hoppa.com's simple logo + link pattern ---------- */
+  header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .header-row { display: flex; align-items: center; justify-content: space-between; }
+  .header-row img { height: 30px; }
+  .header-link { font-size: 14px; font-weight: 600; color: var(--dark-green); text-decoration: none; }
+
+  /* ---------- HERO, plain heading + subcopy + CTA, matches the download-app page's direct style ---------- */
+  .hero { background: var(--light-green); padding: 56px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .hero h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px; }
+  .hero p.lede { font-size: 17px; color: var(--ink); max-width: 48ch; margin-bottom: 26px; }
+  .hero-cta-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .hero-cta-note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  /* Chat mock - the one illustrated element on the page, standing in for the app screenshot */
+  .chat-card { background: var(--white); border-radius: var(--r-md); border: 1px solid var(--border); overflow: hidden; }
+  .chat-card-head { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .chat-card-head .puck { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+  .chat-card-head span { font-family: 'DM Mono', monospace; font-size: 12.5px; color: var(--muted); }
+  .chat-body { padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; min-height: 230px; }
+  .bubble-row { display: flex; gap: 9px; align-items: flex-end; }
+  .bubble-row.user { justify-content: flex-end; }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .avatar.hoppa { background: var(--green); color: var(--white); }
+  .avatar.user { background: var(--dark-green); color: var(--white); order: 2; }
+  .bubble { max-width: 78%; padding: 12px 15px; font-size: 14.5px; border-radius: var(--r-sm); }
+  .bubble.user { background: var(--light-green); color: var(--ink); }
+  .bubble.hoppa { background: var(--dark-green); color: var(--white); }
+  .bubble.hoppa .cta-pill { display: inline-block; margin-top: 10px; background: var(--green); color: var(--white); font-weight: 700; font-size: 12.5px; padding: 7px 14px; border-radius: 6px; }
+  .typing { display: inline-flex; gap: 4px; background: var(--dark-green); padding: 13px 15px; border-radius: var(--r-sm); width: fit-content; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.7); animation: blink 1.2s infinite ease-in-out; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+  .chat-caption { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .typing span { animation: none; opacity: 0.7; } }
+
+  /* ---------- HOW IT WORKS, plain numbered list matching hoppa.com's "How to book" copy pattern ---------- */
+  .section-head { max-width: 620px; margin-bottom: 34px; }
+  .section-head h2 { font-size: clamp(24px, 2.8vw, 30px); }
+  .section-head p { color: var(--muted); font-size: 16px; margin-top: 10px; }
+
+  .plain-steps { max-width: 720px; display: flex; flex-direction: column; gap: 22px; margin-bottom: 8px; }
+  .plain-steps p { font-size: 16px; color: var(--ink); }
+  .plain-steps p b { color: var(--dark-green); }
+  .how-it-works-split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 28px 0 8px; }
+  @media (max-width: 720px) { .how-it-works-split { grid-template-columns: 1fr; } }
+  .how-path { border-top: 2px solid var(--border); padding-top: 18px; }
+  .how-path h3 { font-size: 18px; margin-bottom: 6px; }
+  .how-path-sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .how-path p { font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+  .how-path p b { color: var(--green); }
+  .how-it-works-cta { margin-top: 32px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .how-it-works-cta .cta-lead { font-size: 16px; font-weight: 700; color: var(--dark-green); }
+
+  /* ---------- TRY IT ---------- */
+  .try-it { background: var(--light-green); }
+  .prompt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .prompt-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .prompt-grid { grid-template-columns: 1fr; } }
+  .prompt-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+  .prompt-tag { font-family: 'DM Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); }
+  .prompt-text { font-family: 'DM Mono', monospace; font-size: 14px; color: var(--dark-green); line-height: 1.5; }
+  .copy-btn { align-self: flex-start; background: var(--light-green); border: 1px solid var(--border); color: var(--dark-green); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; padding: 8px 15px; border-radius: 6px; cursor: pointer; }
+  .copy-btn:hover { background: var(--border); }
+
+  /* ---------- TRUST STRIP, short bold phrase + one line, matching hoppa.com's USP icon-row copy pattern ---------- */
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  @media (max-width: 900px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+  .trust-item .headline { font-size: 16.5px; font-weight: 800; color: var(--dark-green); margin-bottom: 6px; display: block; }
+  .trust-item .sub { font-size: 14.5px; color: var(--muted); }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+  details.faq-item { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 2px 18px; background: var(--white); }
+  details.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-weight: 700; font-size: 16px; color: var(--dark-green); cursor: pointer; }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary .chev { flex-shrink: 0; margin-left: 16px; font-family: 'DM Mono', monospace; color: var(--muted); font-size: 18px; }
+  details.faq-item[open] summary .chev { transform: rotate(45deg); }
+  details.faq-item p.faq-a { color: var(--muted); font-size: 15px; padding-bottom: 18px; max-width: 65ch; }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing { background: var(--dark-green); color: var(--white); text-align: center; padding: 56px 32px; }
+  .closing h2 { color: var(--white); font-size: clamp(24px, 3.2vw, 32px); margin-bottom: 12px; }
+  .closing p { color: rgba(255,255,255,0.78); font-size: 15.5px; margin-bottom: 26px; }
+
+  footer { padding: 32px 24px 48px; text-align: center; }
+  footer p { color: var(--muted); font-size: 13px; }
+  footer img { height: 20px; margin: 0 auto 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <a href="https://www.hoppa.com/en"><img src="https://cms.hoppa.com/uploads/hoppa_logo_no_strapline_2_1_94dc1f946c.svg" alt="hoppa"></a>
+    <a class="header-link" href="https://www.hoppa.com/en">&larr; Back to hoppa.com</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Ask, compare, book.<br>Without leaving the chat.</h1>
+        <p class="lede">hoppa closes the loop: hotels, flights, restaurants, and now the ride, pre-booked or on demand, all in the same conversation. Add hoppa in ChatGPT and get moving in one message.</p>
+        <div class="hero-cta-row">
+          <!-- Points directly at the live listing for now. Swap to https://chatgpt.hoppa.com once that redirect is live. -->
+          <a class="btn btn-primary" href="https://chatgpt.com/plugins/plugin_asdk_app_69f0bbcd7fe08191a8d6b83d9c752003" target="_blank" rel="noopener">Add hoppa in ChatGPT</a>
+          <a class="btn btn-ghost" href="#try-it">See example prompts</a>
+        </div>
+        <p class="hero-cta-note">Opens hoppa's listing in ChatGPT's Plugin directory.</p>
+      </div>
+
+      <div>
+        <div class="chat-card">
+          <div class="chat-card-head">
+            <span class="puck"></span><span class="puck"></span><span class="puck"></span>
+            <span style="margin-left:4px;">ChatGPT</span>
+          </div>
+          <div class="chat-body" id="chatBody">
+            <div class="bubble-row user">
+              <div class="bubble user">@hoppa is there a transfer from Faro airport to Albufeira, 4 people, Saturday morning?</div>
+              <div class="avatar user">Y</div>
+            </div>
+            <div class="bubble-row" id="typingRow">
+              <div class="avatar hoppa">h</div>
+              <div class="typing"><span></span><span></span><span></span></div>
+            </div>
+            <div class="bubble-row" id="answerRow" style="display:none; opacity:0;">
+              <div class="avatar hoppa">h</div>
+              <div class="bubble hoppa">
+                Yes, we cover Faro &rarr; Albufeira. Private car and shared shuttle both available, with free cancellation shown before you confirm.
+                <br><span class="cta-pill">Continue to book &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="chat-caption">Illustrative conversation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS, plain list to mirror hoppa.com's own "How to book" copy pattern -->
+  <section id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>No new app to learn. Just ask ChatGPT the way you'd ask a friend who knows how to get you there, whether you're planning ahead or need a ride right now.</p>
+      </div>
+      <div class="plain-steps">
+        <p><b>First, add hoppa.</b> Find hoppa in ChatGPT's Plugin directory, or use the button below to go straight there.</p>
+      </div>
+      <div class="how-it-works-split">
+        <div class="how-path">
+          <h3>Pre-book a transfer</h3>
+          <p class="how-path-sub">Planning ahead? Sort it before you fly.</p>
+          <p><b>1.</b> Ask for your route and travel date.</p>
+          <p><b>2.</b> Confirm your price. hoppa hands you to a secure hoppa.com checkout.</p>
+        </div>
+        <div class="how-path">
+          <h3>Need a ride right now</h3>
+          <p class="how-path-sub">hoppa's ride-hailing works in ChatGPT too.</p>
+          <p><b>1.</b> Tell it where you are and where you're headed.</p>
+          <p><b>2.</b> Confirm, and hoppa gets you moving.</p>
+        </div>
+      </div>
+      <div class="how-it-works-cta">
+        <p class="cta-lead">Ready to try it?</p>
+        <!-- Points directly at the live listing for now. Swap to https://chatgpt.hoppa.com once that redirect is live. -->
+        <a class="btn btn-primary" href="https://chatgpt.com/plugins/plugin_asdk_app_69f0bbcd7fe08191a8d6b83d9c752003" target="_blank" rel="noopener">Add hoppa in ChatGPT</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY IT -->
+  <section class="try-it" id="try-it">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Not sure what to ask? Start here.</h2>
+        <p>Copy a prompt, paste it into ChatGPT, and hoppa takes it from there.</p>
+      </div>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-tag">Know your route</div>
+            <p class="prompt-text mono" data-prompt>&ldquo;@hoppa is there a transfer from [airport] to [hotel or resort]?&rdquo;</p>
+          </div>
+          <button class="copy-btn" data-copy>Copy prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-tag">Still planning</div>
+            <p class="prompt-text mono" data-prompt>&ldquo;@hoppa what's the best way to get from [airport] to my hotel in [destination]?&rdquo;</p>
+          </div>
+          <button class="copy-btn" data-copy>Copy prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-tag">Been before</div>
+            <p class="prompt-text mono" data-prompt>&ldquo;@hoppa can you rebook my usual transfer to [destination]?&rdquo;</p>
+          </div>
+          <button class="copy-btn" data-copy>Copy prompt</button>
+        </div>
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-tag">Need it now</div>
+            <p class="prompt-text mono" data-prompt>&ldquo;@hoppa can you get me a ride from here to [destination] right now?&rdquo;</p>
+          </div>
+          <button class="copy-btn" data-copy>Copy prompt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section>
+    <div class="wrap">
+      <div class="trust-grid">
+        <div class="trust-item"><span class="headline">Millions trust hoppa</span><span class="sub">Join 40M+ customers who already book with hoppa.</span></div>
+        <div class="trust-item"><span class="headline">Thousands of routes</span><span class="sub">182+ countries, 2,600+ airports and resorts, plus on-demand rides in 20,000+ cities.</span></div>
+        <div class="trust-item"><span class="headline">Vetted local partners</span><span class="sub">70,000+ trusted partners deliver every hoppa journey.</span></div>
+        <div class="trust-item"><span class="headline">Same fixed prices</span><span class="sub">No separate ChatGPT markup. Ever.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="try-it">
+    <div class="wrap">
+      <div class="section-head"><h2>Frequently asked questions</h2></div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is hoppa in ChatGPT?<span class="chev">+</span></summary>
+          <p class="faq-a">hoppa is available as an app inside ChatGPT. Ask it for an airport transfer or holiday transfer and it checks routes, shows a price, and hands you to a secure hoppa.com checkout to finish booking.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I book a ride right now with hoppa in ChatGPT?<span class="chev">+</span></summary>
+          <p class="faq-a">Yes. As well as pre-booked airport and holiday transfers, hoppa's ChatGPT app covers on-demand ride-hailing in 20,000+ cities. Tell it where you are and where you're headed.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I add hoppa in ChatGPT?<span class="chev">+</span></summary>
+          <p class="faq-a">Find hoppa in ChatGPT's Plugin directory, or use the "Add hoppa in ChatGPT" button on this page to go straight there. Once it's added, call @hoppa in any conversation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which routes does it cover?<span class="chev">+</span></summary>
+          <p class="faq-a">The same network as hoppa.com: 182+ countries and 2,600+ airports and resorts, through 70,000+ vetted local partners.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I pay inside ChatGPT?<span class="chev">+</span></summary>
+          <p class="faq-a">No. hoppa gives you a route and a price in chat, then takes you to hoppa's normal secure checkout to enter your details and pay.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is hoppa in ChatGPT available where I am?<span class="chev">+</span></summary>
+          <p class="faq-a">Yes. hoppa's coverage in ChatGPT matches hoppa.com and is available worldwide.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section>
+    <div class="closing">
+      <h2>Your next transfer is one message away.</h2>
+      <p>Arrive happy, now from inside ChatGPT too.</p>
+      <a class="btn btn-primary" href="https://chatgpt.com/plugins/plugin_asdk_app_69f0bbcd7fe08191a8d6b83d9c752003" target="_blank" rel="noopener">Add hoppa in ChatGPT</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img src="https://cms.hoppa.com/uploads/hoppa_logo_no_strapline_2_1_94dc1f946c.svg" alt="hoppa">
+  <p>&copy; 2026 hoppa. Arrive happy.</p>
+</footer>
+
+<script>
+  (function () {
+    var typingRow = document.getElementById('typingRow');
+    var answerRow = document.getElementById('answerRow');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var delay = reduceMotion ? 0 : 1400;
+    setTimeout(function () {
+      if (typingRow) typingRow.style.display = 'none';
+      if (answerRow) {
+        answerRow.style.display = 'flex';
+        requestAnimationFrame(function () {
+          answerRow.style.transition = 'opacity 0.4s ease';
+          answerRow.style.opacity = '1';
+        });
+      }
+    }, delay);
+  })();
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.prompt-card');
+      var text = card.querySelector('[data-prompt]').textContent.replace(/[\u201C\u201D]/g, '').trim();
+      var reset = function () { btn.textContent = 'Copy prompt'; };
+      var showCopied = function () { btn.textContent = 'Copied'; setTimeout(reset, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(function () { fallbackCopy(text); showCopied(); });
+      } else {
+        fallbackCopy(text); showCopied();
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+</script>
+
+</body>
+</html>
